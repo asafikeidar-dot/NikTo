@@ -1,0 +1,278 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIKTO | Premium Streetwear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: #f7f7f7; color: #111; scroll-behavior: smooth; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid #e5e5e5;
+      z-index: 1000;
+    }
+
+    nav strong { 
+      font-size: 1.1rem; 
+      letter-spacing: 4px; 
+      cursor: pointer;
+      user-select: none;
+    }
+    nav a { margin-left: 30px; text-decoration: none; color: #111; opacity: 0.75; }
+    nav a:hover { opacity: 1; }
+
+    /* ======== HEADER ======== */
+    header {
+      min-height: 100vh;
+      padding-top: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #fafafa 0%, #e8e2db 100%);
+      box-shadow: inset 0 0 40px rgba(255,255,255,0.6);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    header.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    header h1 {
+      font-weight: 900;
+      font-size: 5rem;
+      letter-spacing: 12px;
+      color: #3e2f25;
+      animation: fadeScaleIn 1.5s forwards;
+    }
+    header p {
+      margin-top: 12px;
+      font-weight: 400;
+      font-size: 1.3rem;
+      color: #7e6a58;
+      max-width: 400px;
+      animation: fadeUp 1.5s 0.8s forwards;
+    }
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 120px 10%;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 { text-align: center; margin-bottom: 70px; letter-spacing: 4px; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .category {
+      background: #fff;
+      padding: 48px;
+      border-radius: 26px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      user-select: none;
+    }
+    .category:hover {
+      transform: translateY(-6px);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 50px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img { 
+      width: 100%; 
+      height: 330px; 
+      object-fit: cover; 
+    }
+    .info { padding: 30px; }
+    .price { font-weight: 600; margin-bottom: 18px; }
+
+    .btn-cart {
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    .btn-cart:hover:not(:disabled) {
+      background-color: #333;
+    }
+    .btn-cart:disabled {
+      cursor: default;
+      background-color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ CART LINK UPDATED -->
+<nav>
+  <strong id="logo">NIKTO</strong>
+  <div>
+    <a href="#categories">Categories</a>
+    <a href="#products">Shop</a>
+    <a href="#about">About</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</nav>
+
+<header>
+  <h1>NIKTO</h1>
+  <p>Elevate your style with timeless premium streetwear.</p>
+</header>
+
+<section id="categories">
+  <h2>CATEGORIES</h2>
+  <div class="categories">
+    <div class="category" onclick="goToCategory('hoodies')">Hoodies</div>
+    <div class="category" onclick="goToCategory('tshirts')">T-Shirts</div>
+    <div class="category" onclick="goToCategory('jackets')">Jackets</div>
+    <div class="category" onclick="goToCategory('pants')">Pants</div>
+    <div class="category" onclick="goToCategory('accessories')">Accessories</div>
+  </div>
+</section>
+
+<section id="products">
+  <h2>FEATURED</h2>
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Hoodie Black">
+      <div class="info">
+        <h3>Hoodie Black</h3>
+        <div class="price">₪249</div>
+        <button class="btn-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503342452485-86a96baf9a79?auto=format&fit=crop&w=800&q=80" alt="T-Shirt Oversize">
+      <div class="info">
+        <h3>T-Shirt Oversize</h3>
+        <div class="price">₪129</div>
+        <button class="btn-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Urban Jacket">
+      <div class="info">
+        <h3>Urban Jacket</h3>
+        <div class="price">₪399</div>
+        <button class="btn-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2>ABOUT</h2>
+  <p style="text-align:center;">NIKTO premium streetwear.</p>
+</section>
+
+<footer>© 2026 NIKTO</footer>
+
+<script>
+  // Animate sections on scroll
+  function revealOnScroll() {
+    const sections = document.querySelectorAll('header, section');
+    const windowHeight = window.innerHeight;
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if(rect.top < windowHeight * 0.85) {
+        section.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+
+  // Cart function
+  function addToCart(button) {
+    let card = button.closest('.card');
+    let name = card.querySelector('h3').innerText;
+    let price = card.querySelector('.price').innerText;
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price });
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    button.innerText = "Added";
+    button.disabled = true;
+  }
+
+  // Go to category page
+  function goToCategory(category) {
+    location.href = "category.html?type=" + category;
+  }
+
+  // Easter egg: click NIKTO logo 10 times to redirect to secret page
+  let clickCount = 0;
+  const logo = document.getElementById('logo');
+  logo.addEventListener('click', () => {
+    clickCount++;
+    if(clickCount === 10) {
+      location.href = 'secret.html';
+    }
+    // Reset count after 2 seconds of inactivity
+    clearTimeout(logo._timeout);
+    logo._timeout = setTimeout(() => clickCount = 0, 2000);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NIKTO | Category</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: #f7f7f7;
+    color: #111;
+  }
+
+  nav {
+    height: 70px;
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.9);
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+  }
+
+  h1 {
+    text-align: center;
+    letter-spacing: 6px;
+    margin-bottom: 60px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+  }
+
+  .img {
+    height: 280px;
+    background: linear-gradient(135deg, #ddd, #eee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    opacity: 0.6;
+  }
+
+  .info {
+    padding: 24px;
+  }
+
+  .price {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ========== POLISHED CATEGORY TEXT ========== */
+  /* Only applies if you add category cards inside this page later */
+  .category {
+    background: #ffffff;
+    padding: 56px 30px;
+    border-radius: 26px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+
+    /* FONT */
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+
+    /* LOOK & FEEL */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+
+    /* TRANSITIONS */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, letter-spacing 0.3s ease;
+  }
+
+  .category::after {
+    content: "";
+    width: 40px;
+    height: 2px;
+    background: #111;
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    opacity: 0.2;
+  }
+
+  .category:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    letter-spacing: 6px;
+  }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html"><strong>NIKTO</strong></a>
+  <a href="index.html">Back to Home</a>
+</nav>
+
+<div class="container">
+  <h1 id="title"></h1>
+
+  <div class="products" id="products"></div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const type = params.get('type');
+
+  const title = document.getElementById('title');
+  const productsDiv = document.getElementById('products');
+
+  title.innerText = type.toUpperCase();
+
+  // SIMPLE FILLER PRODUCTS
+  const fillers = {
+    hoodies: [
+      { name: "Classic Hoodie", price: "₪249" },
+      { name: "Oversize Hoodie", price: "₪269" },
+      { name: "Minimal Hoodie", price: "₪229" }
+    ],
+    tshirts: [
+      { name: "Basic Tee", price: "₪119" },
+      { name: "Oversize Tee", price: "₪139" },
+      { name: "Heavy Cotton Tee", price: "₪149" }
+    ],
+    jackets: [
+      { name: "Urban Jacket", price: "₪399" },
+      { name: "Windbreaker", price: "₪359" },
+      { name: "Utility Jacket", price: "₪429" }
+    ],
+    pants: [
+      { name: "Cargo Pants", price: "₪299" },
+      { name: "Relaxed Pants", price: "₪279" },
+      { name: "Street Pants", price: "₪319" }
+    ],
+    accessories: [
+      { name: "Cap", price: "₪89" },
+      { name: "Crossbody Bag", price: "₪149" },
+      { name: "Beanie", price: "₪79" }
+    ]
+  };
+
+  fillers[type].forEach(item => {
+    productsDiv.innerHTML += `
+      <div class="card">
+        <div class="img">${item.name}</div>
+        <div class="info">
+          <h3>${item.name}</h3>
+          <div class="price">${item.price}</div>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>

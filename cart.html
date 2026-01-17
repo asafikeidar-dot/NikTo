@@ -1,0 +1,198 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NIKTO | Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: #f7f7f7;
+    color: #111;
+  }
+
+  /* NAV */
+  nav {
+    height: 70px;
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.9);
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+  }
+
+  /* CART CONTAINER */
+  .container {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+  }
+
+  h1 {
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+  }
+
+  /* CART ITEM */
+  .item {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 30px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  }
+
+  .item-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .item-price {
+    opacity: 0.7;
+  }
+
+  .remove {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .remove:hover {
+    background: #eee;
+  }
+
+  /* TOTAL */
+  .total {
+    margin-top: 40px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* ACTIONS */
+  .actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-clear {
+    background: #ddd;
+  }
+
+  .btn-checkout {
+    background: #111;
+    color: #fff;
+  }
+
+  .empty {
+    text-align: center;
+    opacity: 0.6;
+    margin-top: 80px;
+  }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html"><strong>NIKTO</strong></a>
+  <a href="index.html">Back to Shop</a>
+</nav>
+
+<div class="container">
+  <h1>YOUR CART</h1>
+
+  <div id="cart"></div>
+
+  <div class="total" id="total"></div>
+
+  <div class="actions" id="actions">
+    <button class="btn btn-clear" onclick="clearCart()">Clear Cart</button>
+    <button class="btn btn-checkout">Checkout</button>
+  </div>
+</div>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartDiv = document.getElementById('cart');
+  const totalDiv = document.getElementById('total');
+  const actionsDiv = document.getElementById('actions');
+
+  function renderCart() {
+    cartDiv.innerHTML = '';
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartDiv.innerHTML = '<p class="empty">Your cart is empty.</p>';
+      totalDiv.innerText = '';
+      actionsDiv.style.display = 'none';
+      return;
+    }
+
+    actionsDiv.style.display = 'flex';
+
+    cart.forEach((item, index) => {
+      const price = parseInt(item.price.replace('₪', ''));
+      total += price;
+
+      cartDiv.innerHTML += `
+        <div class="item">
+          <div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">₪${price}</div>
+          </div>
+          <button class="remove" onclick="removeItem(${index})">Remove</button>
+        </div>
+      `;
+    });
+
+    totalDiv.innerText = `Total: ₪${total}`;
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    localStorage.removeItem('cart');
+    renderCart();
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
